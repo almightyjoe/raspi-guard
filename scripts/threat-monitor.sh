@@ -1,11 +1,11 @@
 #!/bin/bash
-# raspi-guard — threat-monitor.sh
+# joes-guard — threat-monitor.sh
 # Logs SSH failure counts and fail2ban ban counts every 5 minutes.
 
-CONFIG="/etc/raspi-guard.conf"
+CONFIG="/etc/joes-guard.conf"
 [ -f "$CONFIG" ] && source "$CONFIG"
 
-LOG="${LOG_FILE:-/var/log/raspi-guard.log}"
+LOG="${LOG_FILE:-/var/log/joes-guard.log}"
 LOG_MAX="${LOG_MAX_LINES:-1000}"
 F2B_JAIL="${F2B_JAIL:-sshd}"
 ALERT_THRESH="${SSH_ALERT_FAILURES:-20}"

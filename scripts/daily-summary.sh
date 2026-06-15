@@ -1,12 +1,12 @@
 #!/bin/bash
-# raspi-guard — daily-summary.sh
+# joes-guard — daily-summary.sh
 # Runs at 06:00 daily. Writes a summary of the past 24h to the daily log
-# and optionally emails it. Output is appended by cron to raspi-guard-daily.log.
+# and optionally emails it. Output is appended by cron to joes-guard-daily.log.
 
-CONFIG="/etc/raspi-guard.conf"
+CONFIG="/etc/joes-guard.conf"
 [ -f "$CONFIG" ] && source "$CONFIG"
 
-LOG="${LOG_FILE:-/var/log/raspi-guard.log}"
+LOG="${LOG_FILE:-/var/log/joes-guard.log}"
 F2B_JAIL="${F2B_JAIL:-sshd}"
 WATCH_SVCS="${WATCH_SERVICES:-ssh fail2ban ufw}"
 HOSTNAME_LABEL=$(hostname -s)
@@ -17,7 +17,7 @@ divider() { printf '─%.0s' {1..60}; echo; }
 
 echo
 echo "╔══════════════════════════════════════════════════════════╗"
-printf  "║  raspi-guard Daily Summary — %-28s  ║\n" "$HOSTNAME_LABEL"
+printf  "║  Joe's Guard Daily Summary — %-27s  ║\n" "$HOSTNAME_LABEL"
 printf  "║  %s                                         ║\n" "$DATE"
 echo "╚══════════════════════════════════════════════════════════╝"
 echo
@@ -105,7 +105,7 @@ echo
 # ── Optional email ────────────────────────────────────────────────────────────
 if [ -n "$ALERT_EMAIL" ] && command -v mail &>/dev/null; then
     {
-        echo "raspi-guard daily summary for $HOSTNAME_LABEL — $DATE"
+        echo "Joe's Guard daily summary for $HOSTNAME_LABEL — $DATE"
         echo "SSH failures: $TOTAL_FAIL | Malware events: $MALWARE_HITS"
-    } | mail -s "raspi-guard [$HOSTNAME_LABEL] $DATE" "$ALERT_EMAIL"
+    } | mail -s "Joe's Guard [$HOSTNAME_LABEL] $DATE" "$ALERT_EMAIL"
 fi

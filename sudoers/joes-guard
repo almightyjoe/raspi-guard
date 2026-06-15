@@ -1,6 +1,6 @@
-# raspi-guard sudoers — allows the widget user to query security tools without a password
-# Installed to /etc/sudoers.d/raspi-guard by install.sh
-# VERIFY with: sudo visudo -c -f /etc/sudoers.d/raspi-guard
+# joes-guard sudoers — allows the widget user to query security tools without a password
+# Installed to /etc/sudoers.d/joes-guard by install.sh
+# VERIFY with: sudo visudo -c -f /etc/sudoers.d/joes-guard
 
 # Replace 'joe' with the username running the widget if different
 joe ALL=(root) NOPASSWD: /usr/bin/fail2ban-client status *

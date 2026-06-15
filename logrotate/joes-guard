@@ -1,8 +1,8 @@
-# raspi-guard logrotate config
-# Installed to /etc/logrotate.d/raspi-guard by install.sh
+# joes-guard logrotate config
+# Installed to /etc/logrotate.d/joes-guard by install.sh
 # Prevents logs growing unbounded; the scripts also do their own 1000-line rotation.
 
-/var/log/raspi-guard.log {
+/var/log/joes-guard.log {
     daily
     rotate 7
     compress
@@ -11,7 +11,7 @@
     copytruncate
 }
 
-/var/log/raspi-guard-daily.log {
+/var/log/joes-guard-daily.log {
     weekly
     rotate 4
     compress
