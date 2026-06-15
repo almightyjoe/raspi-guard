@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=raspi-guard Widget
+Exec=INSTALL_DIR/widget/launch.sh
+Icon=security-high
+Comment=raspi-guard Security Dashboard
+X-GNOME-Autostart-enabled=true
+Hidden=false
+NoDisplay=false
