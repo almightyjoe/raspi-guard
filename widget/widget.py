@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-raspi-guard Security Dashboard Widget
+Joe's Guard Security Dashboard Widget
 joePi5 — bottom-left desktop widget
 Shows live threat data, SSH attacks, malware events, system health.
 """
@@ -20,9 +20,9 @@ import customtkinter as ctk
 
 # ── Paths ───────────────────────────────────────────────────────────────────────
 WIDGET_DIR    = Path(__file__).parent
-CONFIG_FILE   = Path.home() / ".config" / "raspi-guard-widget" / "config.json"
+CONFIG_FILE   = Path.home() / ".config" / "joes-guard-widget" / "config.json"
 LOG_FILE      = WIDGET_DIR / "widget.log"
-GUARD_LOG     = Path("/var/log/raspi-guard.log")
+GUARD_LOG     = Path("/var/log/joes-guard.log")
 XSESSION_LOG  = Path.home() / ".xsession-errors"
 XSESS_WARN_MB = 10    # amber at this size
 XSESS_CRIT_MB = 50    # red at this size
@@ -40,7 +40,7 @@ log = logging.getLogger("rg-widget")
 # ── Default config ───────────────────────────────────────────────────────────────
 DEFAULT_CONFIG = {
     "refresh_interval":    30,      # seconds between auto-refresh
-    "log_lines":           120,     # lines to read from raspi-guard.log
+    "log_lines":           120,     # lines to read from joes-guard.log
     "log_tail_display":    18,      # lines shown in log tab
     "ssh_lookback_hours":  1,       # SSH attack lookback window
     "alert_threshold":     10,      # SSH failures in window to trigger ALERT
@@ -222,7 +222,7 @@ def collect_system() -> dict:
 
 
 def collect_malware_events(guard_log: Path, n: int) -> list:
-    """Return last n MALWARE-related lines from raspi-guard.log."""
+    """Return last n MALWARE-related lines from joes-guard.log."""
     if not guard_log.exists():
         return []
     try:
@@ -235,7 +235,7 @@ def collect_malware_events(guard_log: Path, n: int) -> list:
 
 def collect_guard_log_tail(guard_log: Path, n: int) -> list:
     if not guard_log.exists():
-        return ["(no raspi-guard.log yet — monitoring starts at next cron tick)"]
+        return ["(no joes-guard.log yet — monitoring starts at next cron tick)"]
     try:
         lines = guard_log.read_text(errors="replace").splitlines()
         return lines[-n:] if lines else ["(log is empty)"]
@@ -360,7 +360,7 @@ class RaspiGuardWidget(ctk.CTk):
     # ── Window setup ──────────────────────────────────────────────────────────
 
     def _configure_window(self):
-        self.title("raspi-guard")
+        self.title("Joe's Guard")
         self.configure(fg_color=C_BG)
         self.resizable(True, True)
         self.attributes("-alpha", self.cfg["opacity"])
@@ -396,7 +396,7 @@ class RaspiGuardWidget(ctk.CTk):
         hdr.pack_propagate(False)
 
         ctk.CTkLabel(
-            hdr, text="  🛡  raspi-guard",
+            hdr, text="  🛡  Joe's Guard",
             font=ctk.CTkFont(size=14, weight="bold"),
             text_color=C_BLUE,
         ).pack(side="left", padx=8)
@@ -1223,7 +1223,7 @@ class RaspiGuardWidget(ctk.CTk):
 # ── Entry point ──────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    log.info("raspi-guard widget starting")
+    log.info("Joe's Guard widget starting")
     app = RaspiGuardWidget()
     app.mainloop()
     log.info("Widget exited")

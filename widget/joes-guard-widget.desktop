@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=raspi-guard Widget
-Exec=INSTALL_DIR/widget/launch.sh
+Name=Joe's Guard Widget
+Exec=INSTALL_DIR/launch.sh
 Icon=security-high
-Comment=raspi-guard Security Dashboard
+Comment=Joe's Guard Security Dashboard
 X-GNOME-Autostart-enabled=true
 Hidden=false
 NoDisplay=false

@@ -1,19 +1,19 @@
 #!/bin/bash
-# raspi-guard — install.sh
-# Installs all components of raspi-guard on a Debian/Ubuntu/Raspberry Pi OS system.
+# joes-guard — install.sh
+# Installs all components of joes-guard on a Debian/Ubuntu/Raspberry Pi OS system.
 # Run as root: sudo ./install.sh
 # Or with a specific user for the widget: sudo ./install.sh --widget-user joe
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-INSTALL_DIR="/opt/raspi-guard"
-CONFIG_DEST="/etc/raspi-guard.conf"
-CRON_DEST="/etc/cron.d/raspi-guard"
-SUDOERS_DEST="/etc/sudoers.d/raspi-guard"
-LOGROTATE_DEST="/etc/logrotate.d/raspi-guard"
-LOG_FILE="/var/log/raspi-guard.log"
-LOG_DAILY="/var/log/raspi-guard-daily.log"
+INSTALL_DIR="/opt/joes-guard"
+CONFIG_DEST="/etc/joes-guard.conf"
+CRON_DEST="/etc/cron.d/joes-guard"
+SUDOERS_DEST="/etc/sudoers.d/joes-guard"
+LOGROTATE_DEST="/etc/logrotate.d/joes-guard"
+LOG_FILE="/var/log/joes-guard.log"
+LOG_DAILY="/var/log/joes-guard-daily.log"
 WIDGET_USER="${WIDGET_USER:-$(logname 2>/dev/null || echo joe)}"
 SKIP_WIDGET=false
 
@@ -39,7 +39,7 @@ WIDGET_HOME=$(eval echo "~$WIDGET_USER")
 
 echo
 echo "╔══════════════════════════════════════════════════════════╗"
-echo "║          raspi-guard installer                          ║"
+echo "║          Joe's Guard installer                         ║"
 echo "╚══════════════════════════════════════════════════════════╝"
 echo
 echo "  Install dir  : $INSTALL_DIR"
@@ -124,14 +124,14 @@ done
 # ── Cron ──────────────────────────────────────────────────────────────────────
 echo
 echo "── Cron → $CRON_DEST ───────────────────────────────────────"
-cp "$SCRIPT_DIR/cron/raspi-guard" "$CRON_DEST"
+cp "$SCRIPT_DIR/cron/joes-guard" "$CRON_DEST"
 chmod 644 "$CRON_DEST"
 echo "  ✓ Installed cron jobs"
 
 # ── Logrotate ─────────────────────────────────────────────────────────────────
 echo
 echo "── Logrotate → $LOGROTATE_DEST ─────────────────────────────"
-cp "$SCRIPT_DIR/logrotate/raspi-guard" "$LOGROTATE_DEST"
+cp "$SCRIPT_DIR/logrotate/joes-guard" "$LOGROTATE_DEST"
 chmod 644 "$LOGROTATE_DEST"
 echo "  ✓ Installed logrotate config"
 
@@ -139,7 +139,7 @@ echo "  ✓ Installed logrotate config"
 echo
 echo "── Sudoers → $SUDOERS_DEST ──────────────────────────────────"
 # Substitute the actual widget username
-sed "s/^joe /${WIDGET_USER} /" "$SCRIPT_DIR/sudoers/raspi-guard" > "$SUDOERS_DEST"
+sed "s/^joe /${WIDGET_USER} /" "$SCRIPT_DIR/sudoers/joes-guard" > "$SUDOERS_DEST"
 chmod 440 "$SUDOERS_DEST"
 chown root:root "$SUDOERS_DEST"
 # Validate before leaving it in place
@@ -154,7 +154,7 @@ fi
 if ! $SKIP_WIDGET; then
     echo
     echo "── Widget ───────────────────────────────────────────────────"
-    WIDGET_DEST="$WIDGET_HOME/.local/share/raspi-guard-widget"
+    WIDGET_DEST="$WIDGET_HOME/.local/share/joes-guard-widget"
     mkdir -p "$WIDGET_DEST"
     cp "$SCRIPT_DIR/widget/widget.py" "$WIDGET_DEST/widget.py"
     cp "$SCRIPT_DIR/widget/launch.sh" "$WIDGET_DEST/launch.sh"
@@ -164,12 +164,12 @@ if ! $SKIP_WIDGET; then
     # Autostart desktop entry
     AUTOSTART_DIR="$WIDGET_HOME/.config/autostart"
     mkdir -p "$AUTOSTART_DIR"
-    sed "s|INSTALL_DIR|$WIDGET_DEST|g" "$SCRIPT_DIR/widget/raspi-guard-widget.desktop" \
-        > "$AUTOSTART_DIR/raspi-guard-widget.desktop"
-    chown "$WIDGET_USER:$WIDGET_USER" "$AUTOSTART_DIR/raspi-guard-widget.desktop"
+    sed "s|INSTALL_DIR|$WIDGET_DEST|g" "$SCRIPT_DIR/widget/joes-guard-widget.desktop" \
+        > "$AUTOSTART_DIR/joes-guard-widget.desktop"
+    chown "$WIDGET_USER:$WIDGET_USER" "$AUTOSTART_DIR/joes-guard-widget.desktop"
 
     # Widget config dir
-    WCONF_DIR="$WIDGET_HOME/.config/raspi-guard-widget"
+    WCONF_DIR="$WIDGET_HOME/.config/joes-guard-widget"
     mkdir -p "$WCONF_DIR"
     chown -R "$WIDGET_USER:$WIDGET_USER" "$WCONF_DIR"
 
@@ -178,13 +178,13 @@ if ! $SKIP_WIDGET; then
     chown "$WIDGET_USER:$WIDGET_USER" "$WIDGET_DEST/widget.log"
 
     echo "  ✓ Widget installed → $WIDGET_DEST"
-    echo "  ✓ Autostart entry  → $AUTOSTART_DIR/raspi-guard-widget.desktop"
+    echo "  ✓ Autostart entry  → $AUTOSTART_DIR/joes-guard-widget.desktop"
 fi
 
 # ── Done ──────────────────────────────────────────────────────────────────────
 echo
 echo "╔══════════════════════════════════════════════════════════╗"
-echo "║  ✓  raspi-guard installed successfully                  ║"
+echo "║  ✓  Joe's Guard installed successfully                 ║"
 echo "╚══════════════════════════════════════════════════════════╝"
 echo
 echo "  Scripts   : $INSTALL_DIR/"
